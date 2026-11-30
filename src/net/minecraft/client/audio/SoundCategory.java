@@ -1,0 +1,50 @@
+package net.minecraft.client.audio;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public enum SoundCategory {
+    MASTER("master", 0),
+    MUSIC("music", 1),
+    RECORDS("record", 2),
+    WEATHER("weather", 3),
+    BLOCKS("block", 4),
+    MOBS("hostile", 5),
+    ANIMALS("neutral", 6),
+    PLAYERS("player", 7),
+    AMBIENT("ambient", 8);
+
+    private static final Map<String, SoundCategory> NAME_CATEGORY_MAP = new HashMap<>();
+    private static final Map<Integer, SoundCategory> ID_CATEGORY_MAP = new HashMap<>();
+
+    static {
+        for (SoundCategory soundcategory : values()) {
+            if (NAME_CATEGORY_MAP.containsKey(soundcategory.categoryName) || ID_CATEGORY_MAP.containsKey(soundcategory.categoryId)) {
+                throw new Error("Clash in Sound Category ID & Name pools! Cannot insert " + soundcategory);
+            }
+
+            NAME_CATEGORY_MAP.put(soundcategory.categoryName, soundcategory);
+            ID_CATEGORY_MAP.put(soundcategory.categoryId, soundcategory);
+        }
+    }
+
+    private final String categoryName;
+    private final int categoryId;
+
+    SoundCategory(String name, int id) {
+        categoryName = name;
+        categoryId = id;
+    }
+
+    public static SoundCategory getCategory(String name) {
+        return NAME_CATEGORY_MAP.get(name);
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public int getCategoryId() {
+        return categoryId;
+    }
+}
