@@ -16,7 +16,7 @@ On Eclipse u can Open ```Open Projects from File System``` And put ur directory 
 On Other IDE might be different but its should be easier since u only need src and libraries to use it.
 
 ## Issue or Question
-If there is Issue or any Question u can called me on discord:ikanglele
+If there is Issue or any Question u can call me on discord:ikanglele
 
 ## License
 License MIT u can Modify, Use, Share this project as long as ur give Credits on this Project.
