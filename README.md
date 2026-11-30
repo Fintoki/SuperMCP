@@ -1,5 +1,5 @@
 # SuperMCP
-SuperMCP is a ```Highly-Optimized``` and ```Better Quality``` ModCoderPack, Designed for Developer,Modder, Client Maker.
+SuperMCP is a ```Highly-Optimized``` and ```Better Quality``` ModCoderPack, Designed for Developer,Modder,Client Maker.
 
 ## Benefits
 SuperMCP provide alot of benefit such as:
