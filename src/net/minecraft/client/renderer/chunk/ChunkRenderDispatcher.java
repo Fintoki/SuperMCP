@@ -22,13 +22,9 @@ import net.minecraft.client.renderer.WorldVertexBufferUploader;
 import net.minecraft.client.renderer.vertex.VertexBuffer;
 import net.minecraft.util.EnumWorldBlockLayer;
 import net.minecraft.util.MathHelper;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.lwjgl.opengl.GL11;
 
-public class ChunkRenderDispatcher
-{
-    private static final Logger logger = LogManager.getLogger();
+public class ChunkRenderDispatcher {
     private static final ThreadFactory threadFactory = (new ThreadFactoryBuilder()).setNameFormat("Chunk Batcher %d").setDaemon(true).build();
     private final List<ChunkRenderWorker> listThreadedWorkers;
     private final BlockingQueue<ChunkCompileTaskGenerator> queueChunkUpdates;
@@ -52,7 +48,7 @@ public class ChunkRenderDispatcher
         this.worldVertexUploader = new WorldVertexBufferUploader();
         this.vertexUploader = new VertexBufferUploader();
         this.queueChunkUploads = Queues. < ListenableFutureTask<? >> newArrayDeque();
-        this.listPausedBuilders = new ArrayList();
+        this.listPausedBuilders = new ArrayList<>();
         int i = Math.max(1, (int)((double)Runtime.getRuntime().maxMemory() * 0.3D) / 10485760);
         int j = Math.max(1, MathHelper.clamp_int(Runtime.getRuntime().availableProcessors() - 2, 1, i / 5));
 
@@ -95,11 +91,11 @@ public class ChunkRenderDispatcher
         while (true)
         {
             boolean flag1 = false;
-            ListenableFutureTask listenablefuturetask = null;
+            ListenableFutureTask<?> listenablefuturetask = null;
 
             synchronized (this.queueChunkUploads)
             {
-                listenablefuturetask = (ListenableFutureTask)this.queueChunkUploads.poll();
+                listenablefuturetask = this.queueChunkUploads.poll();
             }
 
             if (listenablefuturetask != null)
@@ -196,7 +192,7 @@ public class ChunkRenderDispatcher
 
         List<RegionRenderCacheBuilder> list = Lists.<RegionRenderCacheBuilder>newArrayList();
 
-        while (((List)list).size() != this.countRenderBuilders)
+        while (list.size() != this.countRenderBuilders)
         {
             try
             {

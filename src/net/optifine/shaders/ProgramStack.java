@@ -5,7 +5,7 @@ import java.util.Deque;
 
 public class ProgramStack
 {
-    private Deque<Program> stack = new ArrayDeque();
+    private Deque<Program> stack = new ArrayDeque<>();
 
     public void push(Program p)
     {

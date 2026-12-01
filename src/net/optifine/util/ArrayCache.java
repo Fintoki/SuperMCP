@@ -5,11 +5,11 @@ import java.util.ArrayDeque;
 
 public class ArrayCache
 {
-    private Class elementClass = null;
+    private Class<?> elementClass = null;
     private int maxCacheSize = 0;
-    private ArrayDeque cache = new ArrayDeque();
+    private ArrayDeque<Object> cache = new ArrayDeque<>();
 
-    public ArrayCache(Class elementClass, int maxCacheSize)
+    public ArrayCache(Class<?> elementClass, int maxCacheSize)
     {
         this.elementClass = elementClass;
         this.maxCacheSize = maxCacheSize;
@@ -31,7 +31,7 @@ public class ArrayCache
     {
         if (arr != null)
         {
-            Class oclass = arr.getClass();
+            Class<?> oclass = arr.getClass();
 
             if (oclass.getComponentType() != this.elementClass)
             {

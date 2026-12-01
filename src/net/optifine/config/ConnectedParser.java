@@ -34,9 +34,9 @@ public class ConnectedParser
     private String context = null;
     public static final VillagerProfession[] PROFESSIONS_INVALID = new VillagerProfession[0];
     public static final EnumDyeColor[] DYE_COLORS_INVALID = new EnumDyeColor[0];
-    private static final INameGetter<Enum> NAME_GETTER_ENUM = new INameGetter<Enum>()
+    private static final INameGetter<Enum<?>> NAME_GETTER_ENUM = new INameGetter<Enum<?>>()
     {
-        public String getName(Enum en)
+        public String getName(Enum<?> en)
         {
             return en.name();
         }
@@ -88,7 +88,7 @@ public class ConnectedParser
         }
         else
         {
-            List list = new ArrayList();
+            List<MatchBlock> list = new ArrayList<>();
             String[] astring = Config.tokenize(propMatchBlocks, " ");
 
             for (int i = 0; i < astring.length; ++i)
@@ -294,8 +294,8 @@ public class ConnectedParser
             else
             {
                 IBlockState iblockstate = block.getDefaultState();
-                Collection collection = iblockstate.getPropertyNames();
-                Map<IProperty, List<Comparable>> map = new HashMap();
+                Collection<?> collection = iblockstate.getPropertyNames();
+                Map<IProperty<?>, List<Comparable<?>>> map = new HashMap<>();
 
                 for (int i = 0; i < params.length; ++i)
                 {
@@ -313,7 +313,7 @@ public class ConnectedParser
 
                         String s2 = astring[0];
                         String s3 = astring[1];
-                        IProperty iproperty = ConnectedProperties.getProperty(s2, collection);
+                        IProperty<?> iproperty = ConnectedProperties.getProperty(s2, collection);
 
                         if (iproperty == null)
                         {
@@ -321,11 +321,11 @@ public class ConnectedParser
                             return null;
                         }
 
-                        List<Comparable> list = (List)map.get(s2);
+						List<Comparable<?>> list = map.get(s2);
 
                         if (list == null)
                         {
-                            list = new ArrayList();
+                            list = new ArrayList<>();
                             map.put(iproperty, list);
                         }
 
@@ -334,7 +334,7 @@ public class ConnectedParser
                         for (int j = 0; j < astring1.length; ++j)
                         {
                             String s4 = astring1[j];
-                            Comparable comparable = parsePropertyValue(iproperty, s4);
+                            Comparable<?> comparable = parsePropertyValue(iproperty, s4);
 
                             if (comparable == null)
                             {
@@ -353,7 +353,7 @@ public class ConnectedParser
                 }
                 else
                 {
-                    List<Integer> list1 = new ArrayList();
+                    List<Integer> list1 = new ArrayList<>();
 
                     for (int k = 0; k < 16; ++k)
                     {
@@ -414,25 +414,25 @@ public class ConnectedParser
         }
     }
 
-    public static Comparable parsePropertyValue(IProperty prop, String valStr)
+    public static Comparable<?> parsePropertyValue(IProperty<?> prop, String valStr)
     {
-        Class oclass = prop.getValueClass();
-        Comparable comparable = parseValue(valStr, oclass);
+        Class<?> oclass = prop.getValueClass();
+        Comparable<?> comparable = parseValue(valStr, oclass);
 
         if (comparable == null)
         {
-            Collection collection = prop.getAllowedValues();
+            Collection<?> collection = prop.getAllowedValues();
             comparable = getPropertyValue(valStr, collection);
         }
 
         return comparable;
     }
 
-    public static Comparable getPropertyValue(String value, Collection propertyValues)
+    public static Comparable<?> getPropertyValue(String value, Collection<?> propertyValues)
     {
         for (Object o : propertyValues)
         {
-            Comparable comparable = (Comparable) o;
+            Comparable<?> comparable = (Comparable<?>) o;
             if (getValueName(comparable).equals(value))
             {
                 return comparable;
@@ -442,7 +442,7 @@ public class ConnectedParser
         return null;
     }
 
-    private static Object getValueName(Comparable obj)
+    private static Object getValueName(Comparable<?> obj)
     {
         if (obj instanceof IStringSerializable)
         {
@@ -456,7 +456,7 @@ public class ConnectedParser
     }
 
 
-    public static Comparable parseValue(String str, Class<?> cls) {
+    public static Comparable<?> parseValue(String str, Class<?> cls) {
         if (cls == String.class) {
             return str;
         }
@@ -479,12 +479,12 @@ public class ConnectedParser
     }
 
 
-    public boolean matchState(IBlockState bs, Map<IProperty, List<Comparable>> mapPropValues)
+    public boolean matchState(IBlockState bs, Map<IProperty<?>, List<Comparable<?>>> mapPropValues)
     {
-        for (IProperty iproperty : mapPropValues.keySet())
+        for (IProperty<?> iproperty : mapPropValues.keySet())
         {
-            List<Comparable> list = (List)mapPropValues.get(iproperty);
-            Comparable comparable = bs.getValue(iproperty);
+            List<Comparable<?>> list = mapPropValues.get(iproperty);
+            Comparable<?> comparable = bs.getValue(iproperty);
 
             if (comparable == null)
             {
@@ -518,7 +518,7 @@ public class ConnectedParser
             }
 
             String[] astring = Config.tokenize(str, " ");
-            List list = new ArrayList();
+            List<BiomeGenBase> list = new ArrayList<>();
 
             for (int i = 0; i < astring.length; ++i)
             {
@@ -537,7 +537,7 @@ public class ConnectedParser
 
             if (flag)
             {
-                List<BiomeGenBase> list1 = new ArrayList(Arrays.asList(BiomeGenBase.getBiomeGenArray()));
+                List<BiomeGenBase> list1 = new ArrayList<>(Arrays.asList(BiomeGenBase.getBiomeGenArray()));
                 list1.removeAll(list);
                 list = list1;
             }
@@ -609,7 +609,7 @@ public class ConnectedParser
         }
         else
         {
-            List<Integer> list = new ArrayList();
+            List<Integer> list = new ArrayList<>();
             String[] astring = Config.tokenize(str, " ,");
 
             for (int i = 0; i < astring.length; ++i)
@@ -676,7 +676,7 @@ public class ConnectedParser
         }
         else
         {
-            EnumSet enumset = EnumSet.allOf(EnumFacing.class);
+            EnumSet<EnumFacing> enumset = EnumSet.allOf(EnumFacing.class);
             String[] astring = Config.tokenize(str, " ,");
 
             for (int i = 0; i < astring.length; ++i)
@@ -1018,12 +1018,12 @@ public class ConnectedParser
         }
     }
 
-    public Enum parseEnum(String str, Enum[] enums, String property)
+    public Enum<?> parseEnum(String str, Enum<?>[] enums, String property)
     {
-        return (Enum)this.parseObject(str, enums, NAME_GETTER_ENUM, property);
+        return (Enum<?>)this.parseObject(str, enums, NAME_GETTER_ENUM, property);
     }
 
-    public Enum[] parseEnums(String str, Enum[] enums, String property, Enum[] errValue)
+    public Enum<?>[] parseEnums(String str, Enum<?>[] enums, String property, Enum<?>[] errValue)
     {
         return (Enum[])this.parseObjects(str, enums, NAME_GETTER_ENUM, property, errValue);
     }
@@ -1051,7 +1051,7 @@ public class ConnectedParser
         }
         else
         {
-            List<VillagerProfession> list = new ArrayList();
+            List<VillagerProfession> list = new ArrayList<>();
             String[] astring = Config.tokenize(profStr, " ");
 
             for (int i = 0; i < astring.length; ++i)
@@ -1132,7 +1132,7 @@ public class ConnectedParser
 
     private static int[] parseCareerIds(int prof, String str)
     {
-        Set<Integer> set = new HashSet();
+        Set<Integer> set = new HashSet<>();
         String[] astring = Config.tokenize(str, ",");
 
         for (int i = 0; i < astring.length; ++i)
@@ -1250,7 +1250,7 @@ public class ConnectedParser
     public int[] parseItems(String str)
     {
         str = str.trim();
-        Set<Integer> set = new TreeSet();
+        Set<Integer> set = new TreeSet<>();
         String[] astring = Config.tokenize(str, " ");
 
         for (int i = 0; i < astring.length; ++i)
@@ -1273,7 +1273,7 @@ public class ConnectedParser
                 }
                 else
                 {
-                    set.add(new Integer(j));
+                    set.add(j);
                 }
             }
         }
@@ -1286,7 +1286,7 @@ public class ConnectedParser
     public int[] parseEntities(String str)
     {
         str = str.trim();
-        Set<Integer> set = new TreeSet();
+        Set<Integer> set = new TreeSet<>();
         String[] astring = Config.tokenize(str, " ");
 
         for (int i = 0; i < astring.length; ++i)
@@ -1300,7 +1300,7 @@ public class ConnectedParser
             }
             else
             {
-                set.add(new Integer(j));
+                set.add(j);
             }
         }
 

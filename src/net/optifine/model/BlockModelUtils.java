@@ -25,10 +25,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.BlockPos;
 import net.minecraft.util.EnumFacing;
 
-public class BlockModelUtils
-{
-    private static final float VERTEX_COORD_ACCURACY = 1.0E-6F;
-
+public class BlockModelUtils {
     public static IBakedModel makeModelCube(String spriteName, int tintIndex)
     {
         TextureAtlasSprite textureatlassprite = Config.getMinecraft().getTextureMapBlocks().getAtlasSprite(spriteName);
@@ -37,14 +34,14 @@ public class BlockModelUtils
 
     public static IBakedModel makeModelCube(TextureAtlasSprite sprite, int tintIndex)
     {
-        List list = new ArrayList();
+        List<BakedQuad> list = new ArrayList<>();
         EnumFacing[] aenumfacing = EnumFacing.VALUES;
-        List<List<BakedQuad>> list1 = new ArrayList();
+        List<List<BakedQuad>> list1 = new ArrayList<>();
 
         for (int i = 0; i < aenumfacing.length; ++i)
         {
             EnumFacing enumfacing = aenumfacing[i];
-            List list2 = new ArrayList();
+            List<BakedQuad> list2 = new ArrayList<>();
             list2.add(makeBakedQuad(enumfacing, sprite, tintIndex));
             list1.add(list2);
         }
@@ -55,16 +52,16 @@ public class BlockModelUtils
 
     public static IBakedModel joinModelsCube(IBakedModel modelBase, IBakedModel modelAdd)
     {
-        List<BakedQuad> list = new ArrayList();
+        List<BakedQuad> list = new ArrayList<>();
         list.addAll(modelBase.getGeneralQuads());
         list.addAll(modelAdd.getGeneralQuads());
         EnumFacing[] aenumfacing = EnumFacing.VALUES;
-        List list1 = new ArrayList();
+        List<List<BakedQuad>> list1 = new ArrayList<>();
 
         for (int i = 0; i < aenumfacing.length; ++i)
         {
             EnumFacing enumfacing = aenumfacing[i];
-            List list2 = new ArrayList();
+            List<BakedQuad> list2 = new ArrayList<>();
             list2.addAll(modelBase.getFaceQuads(enumfacing));
             list2.addAll(modelAdd.getFaceQuads(enumfacing));
             list1.add(list2);
@@ -146,7 +143,7 @@ public class BlockModelUtils
 
     private static void replaceTexture(List<BakedQuad> quads, TextureAtlasSprite spriteOld, TextureAtlasSprite spriteNew)
     {
-        List<BakedQuad> list = new ArrayList();
+        List<BakedQuad> list = new ArrayList<>();
 
         for (BakedQuad bakedquad : quads)
         {

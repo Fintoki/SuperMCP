@@ -7,20 +7,8 @@ import net.minecraft.src.Config;
 
 public class CacheObjectArray
 {
-    private static ArrayDeque<int[]> arrays = new ArrayDeque();
+    private static ArrayDeque<int[]> arrays = new ArrayDeque<>();
     private static int maxCacheSize = 10;
-
-    private static synchronized int[] allocateArray(int size)
-    {
-        int[] aint = (int[])arrays.pollLast();
-
-        if (aint == null || aint.length < size)
-        {
-            aint = new int[size];
-        }
-
-        return aint;
-    }
 
     public static synchronized void freeArray(int[] ints)
     {

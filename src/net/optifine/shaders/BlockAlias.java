@@ -40,7 +40,7 @@ public class BlockAlias
 
     public int[] getMatchBlockIds()
     {
-        Set<Integer> set = new HashSet();
+        Set<Integer> set = new HashSet<>();
 
         for (int i = 0; i < this.matchBlocks.length; ++i)
         {
@@ -56,7 +56,7 @@ public class BlockAlias
 
     public MatchBlock[] getMatchBlocks(int matchBlockId)
     {
-        List<MatchBlock> list = new ArrayList();
+        List<MatchBlock> list = new ArrayList<>();
 
         for (int i = 0; i < this.matchBlocks.length; ++i)
         {

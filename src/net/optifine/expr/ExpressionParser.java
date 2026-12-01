@@ -59,7 +59,7 @@ public class ExpressionParser
             }
             else
             {
-                Deque<Token> deque = new ArrayDeque(Arrays.asList(atoken));
+                Deque<Token> deque = new ArrayDeque<>(Arrays.asList(atoken));
                 return this.parseInfix(deque);
             }
         }
@@ -77,8 +77,8 @@ public class ExpressionParser
         }
         else
         {
-            List<IExpression> list = new LinkedList();
-            List<Token> list1 = new LinkedList();
+            List<IExpression> list = new LinkedList<>();
+            List<Token> list1 = new LinkedList<>();
             IExpression iexpression = this.parseExpression(deque);
             checkNull(iexpression, "Missing expression");
             list.add(iexpression);
@@ -107,7 +107,7 @@ public class ExpressionParser
 
     private IExpression makeInfix(List<IExpression> listExpr, List<Token> listOper) throws ParseException
     {
-        List<FunctionType> list = new LinkedList();
+        List<FunctionType> list = new LinkedList<>();
 
         for (Token token : listOper)
         {
@@ -283,7 +283,6 @@ public class ExpressionParser
             }
         }
 
-        Token token1 = (Token)deque.poll();
         Deque<Token> deque2 = getGroup(deque, TokenType.BRACKET_CLOSE, true);
         IExpression[] aiexpression = this.parseExpressions(deque2);
         return makeFunction(type, aiexpression);
@@ -291,7 +290,7 @@ public class ExpressionParser
 
     private IExpression[] parseExpressions(Deque<Token> deque) throws ParseException
     {
-        List<IExpression> list = new ArrayList();
+        List<IExpression> list = new ArrayList<>();
 
         while (true)
         {
@@ -378,9 +377,9 @@ public class ExpressionParser
 
     private static Deque<Token> getGroup(Deque<Token> deque, TokenType tokenTypeEnd, boolean tokenEndRequired) throws ParseException
     {
-        Deque<Token> deque3 = new ArrayDeque();
+        Deque<Token> deque3 = new ArrayDeque<>();
         int i = 0;
-        Iterator iterator = deque.iterator();
+        Iterator<Token> iterator = deque.iterator();
 
         while (iterator.hasNext())
         {

@@ -429,7 +429,7 @@ public class Shaders
     private static Set<String> shaderPackOptionSliders = null;
     static ShaderProfile[] shaderPackProfiles = null;
     static Map<String, ScreenShaderOptions> shaderPackGuiScreens = null;
-    static Map<String, IExpressionBool> shaderPackProgramConditions = new HashMap();
+    static Map<String, IExpressionBool> shaderPackProgramConditions = new HashMap<>();
     public static final String PATH_SHADERS_PROPERTIES = "/shaders/shaders.properties";
     public static PropertyDefaultFastFancyOff shaderPackClouds = new PropertyDefaultFastFancyOff("clouds", "Clouds", 0);
     public static PropertyDefaultTrueFalse shaderPackOldLighting = new PropertyDefaultTrueFalse("oldLighting", "Classic Lighting", 0);
@@ -448,20 +448,16 @@ public class Shaders
     public static PropertyDefaultTrueFalse shaderPackBeaconBeamDepth = new PropertyDefaultTrueFalse("beacon.beam.depth", "Rain Depth", 0);
     public static PropertyDefaultTrueFalse shaderPackSeparateAo = new PropertyDefaultTrueFalse("separateAo", "Separate AO", 0);
     public static PropertyDefaultTrueFalse shaderPackFrustumCulling = new PropertyDefaultTrueFalse("frustum.culling", "Frustum Culling", 0);
-    private static Map<String, String> shaderPackResources = new HashMap();
+    private static Map<String, String> shaderPackResources = new HashMap<>();
     private static World currentWorld = null;
-    private static List<Integer> shaderPackDimensions = new ArrayList();
+    private static List<Integer> shaderPackDimensions = new ArrayList<>();
     private static ICustomTexture[] customTexturesGbuffers = null;
     private static ICustomTexture[] customTexturesComposite = null;
     private static ICustomTexture[] customTexturesDeferred = null;
     private static String noiseTexturePath = null;
     private static CustomUniforms customUniforms = null;
-    private static final int STAGE_GBUFFERS = 0;
-    private static final int STAGE_COMPOSITE = 1;
-    private static final int STAGE_DEFERRED = 2;
     private static final String[] STAGE_NAMES = new String[] {"gbuffers", "composite", "deferred"};
     public static final boolean enableShadersOption = true;
-    private static final boolean enableShadersDebug = true;
     public static final boolean saveFinalShaders = System.getProperty("shaders.debug.save", "false").equals("true");
     public static float blockLightLevel05 = 0.5F;
     public static float blockLightLevel06 = 0.6F;
@@ -519,14 +515,6 @@ public class Shaders
     public static int[] entityData = new int[32];
     public static int entityDataIndex = 0;
 
-    private static ByteBuffer nextByteBuffer(int size)
-    {
-        ByteBuffer bytebuffer = bigBuffer;
-        int i = bytebuffer.limit();
-        bytebuffer.position(i).limit(i + size);
-        return bytebuffer.slice();
-    }
-
     public static IntBuffer nextIntBuffer(int size)
     {
         ByteBuffer bytebuffer = bigBuffer;
@@ -542,19 +530,7 @@ public class Shaders
         bytebuffer.position(i).limit(i + size * 4);
         return bytebuffer.asFloatBuffer();
     }
-
-    private static IntBuffer[] nextIntBufferArray(int count, int size)
-    {
-        IntBuffer[] aintbuffer = new IntBuffer[count];
-
-        for (int i = 0; i < count; ++i)
-        {
-            aintbuffer[i] = nextIntBuffer(size);
-        }
-
-        return aintbuffer;
-    }
-
+    
     public static void loadConfig()
     {
         SMCLog.info("Load shaders configuration.");
@@ -1065,8 +1041,8 @@ public class Shaders
     private static ICustomTexture[] loadCustomTextures(Properties props, int stage)
     {
         String s = "texture." + STAGE_NAMES[stage] + ".";
-        Set set = props.keySet();
-        List<ICustomTexture> list = new ArrayList();
+        Set<Object> set = props.keySet();
+        List<ICustomTexture> list = new ArrayList<>();
 
         for (Object o : set)
         {
@@ -1149,7 +1125,7 @@ public class Shaders
     {
         ConnectedParser connectedparser = new ConnectedParser("Shaders");
         String[] astring = Config.tokenize(line, " ");
-        Deque<String> deque = new ArrayDeque(Arrays.asList(astring));
+        Deque<String> deque = new ArrayDeque<>(Arrays.asList(astring));
         String s = (String)deque.poll();
         TextureType texturetype = (TextureType)connectedparser.parseEnum((String)deque.poll(), TextureType.values(), "texture type");
 
@@ -1257,7 +1233,7 @@ public class Shaders
                 ByteBuffer bytebuffer = GLAllocation.createDirectByteBuffer(abyte.length);
                 bytebuffer.put(abyte);
                 bytebuffer.flip();
-                TextureMetadataSection texturemetadatasection = SimpleShaderTexture.loadTextureMetadataSection(s, new TextureMetadataSection(true, true, new ArrayList()));
+                TextureMetadataSection texturemetadatasection = SimpleShaderTexture.loadTextureMetadataSection(s, new TextureMetadataSection(true, true, new ArrayList<>()));
                 CustomTextureRaw customtextureraw = new CustomTextureRaw(type, internalFormat, width, height, depth, pixelFormat, pixelType, bytebuffer, textureUnit, texturemetadatasection.getTextureBlur(), texturemetadatasection.getTextureClamp());
                 return customtextureraw;
             }
@@ -1554,7 +1530,7 @@ public class Shaders
             else
             {
                 ShaderOption[] ashaderoption1 = screenshaderoptions.getShaderOptions();
-                List<ShaderOption> list = new ArrayList();
+                List<ShaderOption> list = new ArrayList<>();
 
                 for (int i = 0; i < ashaderoption1.length; ++i)
                 {
@@ -1598,7 +1574,7 @@ public class Shaders
 
     private static ShaderOption[] getShaderOptionsRest(Map<String, ScreenShaderOptions> mapScreens, ShaderOption[] ops)
     {
-        Set<String> set = new HashSet();
+        Set<String> set = new HashSet<>();
 
         for (String s : mapScreens.keySet())
         {
@@ -1616,7 +1592,7 @@ public class Shaders
             }
         }
 
-        List<ShaderOption> list = new ArrayList();
+        List<ShaderOption> list = new ArrayList<>();
 
         for (int j = 0; j < ops.length; ++j)
         {
@@ -1654,7 +1630,7 @@ public class Shaders
 
     private static ShaderOption[] getVisibleOptions(ShaderOption[] ops)
     {
-        List<ShaderOption> list = new ArrayList();
+        List<ShaderOption> list = new ArrayList<>();
 
         for (int i = 0; i < ops.length; ++i)
         {
@@ -1776,7 +1752,7 @@ public class Shaders
 
     public static ShaderOption[] getChangedOptions(ShaderOption[] ops)
     {
-        List<ShaderOption> list = new ArrayList();
+        List<ShaderOption> list = new ArrayList<>();
 
         for (int i = 0; i < ops.length; ++i)
         {
@@ -1815,9 +1791,9 @@ public class Shaders
         }
     }
 
-    public static ArrayList listOfShaders()
+    public static ArrayList<String> listOfShaders()
     {
-        ArrayList<String> arraylist = new ArrayList();
+        ArrayList<String> arraylist = new ArrayList<>();
         arraylist.add("OFF");
         arraylist.add("(internal)");
         int i = arraylist.size();
@@ -2618,7 +2594,7 @@ public class Shaders
             }
 
             ShaderOption[] ashaderoption = getChangedOptions(shaderPackOptions);
-            List<String> list = new ArrayList();
+            List<String> list = new ArrayList<>();
 
             if (bufferedreader != null)
             {
@@ -2722,7 +2698,7 @@ public class Shaders
             }
 
             ShaderOption[] ashaderoption = getChangedOptions(shaderPackOptions);
-            List<String> list = new ArrayList();
+            List<String> list = new ArrayList<>();
             progArbGeometryShader4 = false;
             progMaxVerticesOut = 3;
 
@@ -2821,7 +2797,7 @@ public class Shaders
             }
 
             ShaderOption[] ashaderoption = getChangedOptions(shaderPackOptions);
-            List<String> list = new ArrayList();
+            List<String> list = new ArrayList<>();
 
             if (bufferedreader != null)
             {
@@ -3239,9 +3215,7 @@ public class Shaders
         }
     }
 
-    private static boolean printShaderLogInfo(int shader, String name, List<String> listFiles)
-    {
-        IntBuffer intbuffer = BufferUtils.createIntBuffer(1);
+	private static boolean printShaderLogInfo(int shader, String name, List<String> listFiles) {
         int i = GL20.glGetShaderi(shader, 35716);
 
         if (i <= 1)
@@ -3408,6 +3382,8 @@ public class Shaders
                         setProgramUniform1i(uniform_shadowcolor0, 13);
                         setProgramUniform1i(uniform_shadowcolor1, 14);
                         setProgramUniform1i(uniform_noisetex, 15);
+				default:
+					break;
                 }
 
                 ItemStack itemstack = mc.thePlayer != null ? mc.thePlayer.getHeldItem() : null;
@@ -3577,7 +3553,7 @@ public class Shaders
 
     private static void loadEntityDataMap()
     {
-        mapBlockToEntityData = new IdentityHashMap(300);
+        mapBlockToEntityData = new IdentityHashMap<>(300);
 
         if (mapBlockToEntityData.isEmpty())
         {
@@ -5613,7 +5589,7 @@ public class Shaders
     {
         try
         {
-            Class oclass = Class.forName("shadersmod.transform.SMCClassTransformer");
+//            Class<?> oclass = Class.forName("shadersmod.transform.SMCClassTransformer");
         }
         catch (Throwable var1)
         {
@@ -5637,11 +5613,11 @@ public class Shaders
 
     private static void loadShaderPackResources()
     {
-        shaderPackResources = new HashMap();
+        shaderPackResources = new HashMap<>();
 
         if (shaderPackLoaded)
         {
-            List<String> list = new ArrayList();
+            List<String> list = new ArrayList<>();
             String s = "/shaders/lang/";
             String s1 = "en_US";
             String s2 = ".lang";

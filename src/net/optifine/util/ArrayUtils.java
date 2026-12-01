@@ -97,7 +97,7 @@ public class ArrayUtils
 
     public static Object[] addObjectToArray(Object[] arr, Object obj, int index)
     {
-        List list = new ArrayList(Arrays.asList(arr));
+        List<Object> list = new ArrayList<>(Arrays.asList(arr));
         list.add(index, obj);
         Object[] aobject = (Object[])((Object[])Array.newInstance(arr.getClass().getComponentType(), list.size()));
         return list.toArray(aobject);
@@ -275,7 +275,7 @@ public class ArrayUtils
         }
     }
 
-    public static Object[] collectionToArray(Collection coll, Class elementClass)
+    public static Object[] collectionToArray(Collection<?> coll, Class<?> elementClass)
     {
         if (coll == null)
         {
@@ -360,7 +360,7 @@ public class ArrayUtils
 
     public static Object[] removeObjectFromArray(Object[] arr, Object obj)
     {
-        List list = new ArrayList(Arrays.asList(arr));
+        List<Object> list = new ArrayList<>(Arrays.asList(arr));
         list.remove(obj);
         Object[] aobject = collectionToArray(list, arr.getClass().getComponentType());
         return aobject;
