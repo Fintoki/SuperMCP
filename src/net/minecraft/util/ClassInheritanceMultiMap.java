@@ -151,7 +151,7 @@ public class ClassInheritanceMultiMap<T> extends AbstractSet<T>
 
     public Iterator<T> iterator()
     {
-        return (Iterator<T>)(this.values.isEmpty() ? Iterators.emptyIterator() : IteratorCache.getReadOnly(this.values));
+        return this.values.isEmpty() ? Iterators.emptyIterator() : (Iterator<T>) IteratorCache.getReadOnly(this.values);
     }
 
     public int size()
