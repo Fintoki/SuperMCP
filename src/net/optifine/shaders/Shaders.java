@@ -5589,7 +5589,7 @@ public class Shaders
     {
         try
         {
-//            Class<?> oclass = Class.forName("shadersmod.transform.SMCClassTransformer");
+            Class<?> oclass = Class.forName("shadersmod.transform.SMCClassTransformer");
         }
         catch (Throwable var1)
         {
