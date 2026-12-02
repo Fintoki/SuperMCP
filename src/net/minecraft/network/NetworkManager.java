@@ -108,7 +108,6 @@ public class NetworkManager extends SimpleChannelInboundHandler<Packet>
     }
 
 	public void setConnectionState(EnumConnectionState newState) {
-		this.channel.read();
 		this.channel.attr(attrKeyConnectionState).set(newState);
 		this.channel.config().setAutoRead(true);
 		logger.debug("Enabled auto read");
